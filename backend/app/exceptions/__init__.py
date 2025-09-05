@@ -1,0 +1,2 @@
+class FactNotFoundException(Exception):
+    pass

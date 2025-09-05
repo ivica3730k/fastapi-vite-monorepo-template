@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile-dev
+    container_name: backend
+    networks:
+      - app-network
+    volumes:
+      - ./backend:/app:cached            # mount source code
+      - /app/venv                        # but dont mount venv, let docker container build it for its environment
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile-dev
+    container_name: frontend
+    networks:
+      - app-network
+    volumes:
+      - ./frontend:/app:cached           # mount source code
+      - /app/node_modules                # but dont mount node_modules, let docker container build it for its environment
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_BACKEND_URL=http://localhost:8000
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge

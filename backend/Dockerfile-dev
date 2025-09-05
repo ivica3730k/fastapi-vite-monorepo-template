@@ -1,0 +1,21 @@
+# Use official Python base image
+FROM python:3.13-slim
+
+
+# Set working directory inside container
+WORKDIR /app
+
+# Install pipenv
+RUN pip install --no-cache-dir pipenv
+
+# Copy Pipfile and Pipfile.lock first for caching dependencies
+COPY Pipfile Pipfile.lock /app/
+
+# Install project dependencies
+RUN pipenv install --dev --deploy 
+
+# Copy the rest of the project
+COPY . /app
+
+# Use pipenv run to execute main.py
+CMD ["pipenv", "run", "python", "main.py"]
