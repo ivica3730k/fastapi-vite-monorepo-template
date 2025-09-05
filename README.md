@@ -4,9 +4,9 @@ This repository provides a monorepo template that combines FastAPI for the backe
 
 In addition to the automated TypeScript types generation, this template also includes a Dockerfile for both the backend and frontend, as well as a docker-compose file to easily start both servers in development mode using a single command.
 
-Backend:
-![alt text](./readme_images/image.png)
 Frontend:
+![alt text](./readme_images/image.png)
+Backend:
 ![alt text](./readme_images/image2.png)
 
 ## Development
